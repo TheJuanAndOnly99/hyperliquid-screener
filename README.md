@@ -24,7 +24,8 @@ Signals use the last **closed** 1h candle.
 For each setup:
 
 - **Entry:** current mark price
-- **Stop:** 1.5 x ATR(14) beyond the 10-candle swing low/high
+- **Stop:** 1.5 x ATR(14) beyond the 10-candle swing low/high. Setups are dropped if the live price has
+  drifted to within 0.5 x ATR of the stop, since the entry would carry almost no risk and fees would dominate
 - **TP1:** SMA(20), the middle band
 - **TP2:** the opposite outer band
 - **R/R:** `|TP1 - entry| / |entry - stop|`; setups below 1.0 are dropped. **Net R/R** is the same after taker fees
@@ -99,6 +100,13 @@ Every new setup is appended to `setups_log.csv`. On each scan, open rows are res
 5-minute candles with the same exit rules and cost model as the backtest (fees and funding), and marked `TP1`, `STOP` or
 `TIMEOUT` with the result in R. `python main.py --report` summarizes them. This is the real test of
 whether the backtest holds up.
+
+Rule changes during the forward test, so results before and after can be told apart by `logged_at`:
+
+| Date (UTC) | Change |
+|---|---|
+| 2026-11-26 | Runs became reliable (external trigger); earlier rows cover only a few scans a day |
+| 2026-12-02 | Setups dropped when the live price is within 0.5 x ATR of the stop (`MIN_STOP_ATR`) |
 
 ## Running in the cloud
 

@@ -32,6 +32,8 @@ ADX_MAX = 30.0
 ATR_SL_MULT = 1.5
 SWING_LOOKBACK = 10  # candles used for the recent swing low/high
 MIN_RR = 1.0         # drop setups whose TP1 R/R is below this
+MIN_STOP_ATR = 0.5   # drop setups whose stop is closer than this many ATRs to the entry
+                     # (live entry is the mark price, which can drift to the stop after the candle closes)
 
 # Position sizing: shown on the dashboard and in alerts when ACCOUNT_SIZE > 0
 ACCOUNT_SIZE = float(os.getenv("ACCOUNT_SIZE", "0"))  # account equity in USD; 0 = sizing off
