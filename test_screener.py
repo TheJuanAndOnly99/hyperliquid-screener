@@ -55,6 +55,14 @@ def test_trend_filter_blocks_fading_a_strong_trend():
     assert s.build_plan({**row, "adx": 15.0}, row["close"], min_rr=0.0, trend_filter=True) is not None
 
 
+def test_entry_drifted_to_the_stop_is_rejected():
+    row = last_row(SELLOFF)
+    plan = s.build_plan(row, row["close"], min_rr=0.0, trend_filter=False)
+    near_stop = plan["stop"] + 0.25 * row["atr"]  # live price has fallen almost onto the stop
+    assert s.build_plan(row, near_stop, min_rr=0.0, trend_filter=False) is None
+    assert s.build_plan(row, plan["stop"] + 0.6 * row["atr"], min_rr=0.0, trend_filter=False) is not None
+
+
 def test_min_rr_filter():
     row = last_row(SELLOFF)
     rr = s.build_plan(row, row["close"], min_rr=0.0, trend_filter=False)["rr"]

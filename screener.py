@@ -171,7 +171,7 @@ def build_plan(row, entry: float, min_rr: float | None = None, trend_filter: boo
 
     tp1 = row["sma"]
     risk, reward = (entry - stop) * sign, (tp1 - entry) * sign
-    if risk <= 0 or reward <= 0 or reward / risk < min_rr:
+    if risk <= 0 or risk < cfg.MIN_STOP_ATR * row["atr"] or reward <= 0 or reward / risk < min_rr:
         return None
     return {"side": side, "sign": sign, "stop": float(stop), "tp1": float(tp1), "tp2": float(tp2),
             "risk": float(risk), "rr": float(reward / risk), "rr2": float((tp2 - entry) * sign / risk)}
